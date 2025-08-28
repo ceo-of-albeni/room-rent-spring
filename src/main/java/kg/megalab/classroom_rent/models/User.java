@@ -2,25 +2,51 @@ package kg.megalab.classroom_rent.models;
 
 import jakarta.persistence.*;
 import kg.megalab.classroom_rent.models.enums.UserRole;
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.experimental.FieldDefaults;
 
 @Entity
 @Table(name = "users")
-@FieldDefaults(level = AccessLevel.PRIVATE)
-@Data
 public class User {
 
     @Id
     @GeneratedValue
-    Long id;
+    private Long id;
     @Column(length = 100, nullable = false)
-    String name;
+    private String name;
     @Column(length = 100, nullable = false, unique = true)
-    String email;
+    private String email;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    UserRole role;
+    private UserRole role;
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
 }

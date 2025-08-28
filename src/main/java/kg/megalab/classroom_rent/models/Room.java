@@ -1,21 +1,48 @@
 package kg.megalab.classroom_rent.models;
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Data;
-import lombok.experimental.FieldDefaults;
 
 @Entity
 @Table(name = "rooms")
-@Data
-@FieldDefaults(level = AccessLevel.PRIVATE)
 public class Room {
 
     @Id
     @GeneratedValue
-    Long id;
+    private Long id;
     @Column(nullable = false, unique = true)
-    String name;
-    int capacity;
-    String equipment;
+    private String name;
+    private int capacity;
+    private String equipment;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    public String getEquipment() {
+        return equipment;
+    }
+
+    public void setEquipment(String equipment) {
+        this.equipment = equipment;
+    }
 }

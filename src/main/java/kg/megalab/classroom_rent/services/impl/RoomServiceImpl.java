@@ -17,9 +17,9 @@ public class RoomServiceImpl implements RoomService {
 
     private final RoomMapper roomMapper;
 
-    public RoomServiceImpl(RoomRepo roomRepo, RoomMapper roomMapper) {
+    public RoomServiceImpl(RoomRepo roomRepo) {
         this.roomRepo = roomRepo;
-        this.roomMapper = roomMapper;
+        this.roomMapper = RoomMapper.INSTANCE;
     }
 
     @Override
