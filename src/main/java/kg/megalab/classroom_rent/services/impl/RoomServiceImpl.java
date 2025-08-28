@@ -8,6 +8,7 @@ import kg.megalab.classroom_rent.services.RoomService;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -27,4 +28,11 @@ public class RoomServiceImpl implements RoomService {
         List<Room> rooms = roomRepo.findAll(Sort.by("capacity"));
         return roomMapper.roomsToRoomDtos(rooms);
     }
+
+    @Override
+    public List<RoomDto> findAvailableDtosByPeriod(LocalDateTime startDate, LocalDateTime endDate) {
+        List<Room> rooms = roomRepo.findAvailableRooms(startDate, endDate);
+        return roomMapper.roomsToRoomDtos(rooms);
+    }
+
 }
